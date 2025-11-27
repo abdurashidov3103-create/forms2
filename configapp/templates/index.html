@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }}</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        .sidebar-title {
+            background-color: #28a745;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .otm-item a {
+            display: block;
+            padding: 8px;
+            background: #f0f8ff;
+            margin-bottom: 5px;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #000;
+        }
+        .otm-item a:hover {
+            background: #dbe9ff;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ✅ NAVBAR (TO‘G‘RI ISHLAYDIGAN VARIANT) -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid">
+
+    <a class="navbar-brand" href="{% url 'home' %}">Navbar</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown"
+            aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+
+      <ul class="navbar-nav">
+
+        <!-- HOME -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'home' %}">Home</a>
+        </li>
+
+        <!-- DROPDOWN MENU -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink"
+             role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Qo‘shish
+          </a>
+
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+            <li>
+                <a class="dropdown-item" href="{% url 'add_otm' %}">
+                    OTM qo‘shish
+                </a>
+            </li>
+            <li>
+                <a class="dropdown-item" href="{% url 'add_guruh' %}">
+                    Guruh qo‘shish
+                </a>
+            </li>
+            <li>
+                <a class="dropdown-item" href="{% url 'add_student' %}">
+                    Student qo‘shish
+                </a>
+            </li>
+          </ul>
+        </li>
+
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+<!-- LAYOUT -->
+<div class="container-fluid mt-4">
+    <div class="row">
+
+        <!-- LEFT SIDEBAR -->
+        <div class="col-4">
+            <div class="sidebar-title text-center">Oliy ta'lim muassasalari</div>
+
+            {% for o in otm_list %}
+                <div class="otm-item">
+                    <a href="{% url 'otm' o.id %}">{{ o.title }}</a>
+                </div>
+            {% endfor %}
+
+        </div>
+
+        <!-- RIGHT CONTENT (HOME bo‘lsa bo‘sh qoladi) -->
+        <div class="col-8">
+            <!-- Bu yerga content joylashadi -->
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS (dropdown, toggler ishlashi uchun SHART!) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
